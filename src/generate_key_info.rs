@@ -1,5 +1,6 @@
 use rand::distr::{ Alphanumeric, SampleString };
 use sha2::{ Sha256, Digest };
+//  sha2 11 format不直接可用，使用官方推荐的base16ct处理format
 use base16ct::HexDisplay;
 
 fn main() {
