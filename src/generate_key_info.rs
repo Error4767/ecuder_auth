@@ -1,13 +1,9 @@
-use rand::{thread_rng, Rng};
-use rand::distributions::Alphanumeric;
+use rand::distr::{ Alphanumeric, SampleString };
 use sha2::{ Sha256, Digest };
+use base16ct::HexDisplay;
 
 fn main() {
-  let rand_string: String = thread_rng()
-    .sample_iter(&Alphanumeric)
-    .take(32)
-    .map(char::from)
-    .collect();
+  let salt_string: String = Alphanumeric.sample_string(&mut rand::rng(), 32);
   println!("input password:");
   let mut input_content = String::new();
   // 输入
@@ -15,7 +11,7 @@ fn main() {
   // 去除空白
   input_content = input_content.trim().to_string();
   println!("password: {}", input_content);
-  println!("salt: {}", rand_string);
-  println!("password hash: {}", format!("{:x}", Sha256::digest(&input_content)));
-  println!("password salt hash: {}", format!("{:x}", Sha256::digest(format!("{}{}", input_content, rand_string))));
+  println!("salt: {}", salt_string);
+  println!("password hash: {}", format!("{:x}", HexDisplay(&Sha256::digest(&input_content))));
+  println!("password salt hash: {}", format!("{:x}", HexDisplay(&Sha256::digest(format!("{}{}", input_content, salt_string)))));
 }

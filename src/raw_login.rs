@@ -5,6 +5,7 @@ use chrono::{Duration, Local};
 use serde::{ Serialize, Deserialize };
 
 use sha2::{Sha256, Digest};
+use base16ct::HexDisplay;
 
 #[derive(Serialize, Deserialize, Clone)]
 struct UserInfo {
@@ -41,5 +42,5 @@ pub fn password_login(username: String, password: String)-> anyhow::Result<Strin
 
 // 转化密码hash
 pub fn parse_to_password_hash(input: String)-> String {
-  return format!("{:x}", &Sha256::digest(input));
+  return format!("{:x}", HexDisplay(&Sha256::digest(input)));
 }
